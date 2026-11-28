@@ -218,7 +218,7 @@ function room() {
       </div>
       <div class="flex flex-col sm:flex-row sm:items-center gap-3 mt-4">
         <button class="btn-navy sm:w-auto" data-action="simulate" data-opt="${k}"><span class="mono text-[11px] text-gold">SIMULATE SCENARIO</span> ${icon('arrowLeft', 'w-4 h-4')}</button>
-        <p class="text-xs flex-1 rounded-lg px-3 py-2 ${was ? 'bg-crimson/10 text-crimson font-semibold' : 'bg-slate-100 text-slate2'}">${was ? `جرّبه سابقاً: انخفض التماسك المجتمعي (${d}%)` : o.preview}</p>
+        <p class="text-xs flex-1 rounded-lg px-3 py-2 ${was ? 'bg-crimson/10 text-crimson font-semibold' : 'bg-slate-100 text-slate2'}">${was ? `جرّبه سابقاً: ${o.report.tag} — التماسك <span dir="ltr">${d > 0 ? '+' : ''}${d}%</span>` : o.preview}</p>
       </div>
     </article>`;
   };
@@ -290,7 +290,7 @@ function report() {
   return {
     html: wrap(`
     ${crumbs([{ label: 'المحطات الاستراتيجية', href: '#/stations' }, { label: `المحطة ${S.number}: ${S.title}`, href: '#/briefing' }, { label: 'غرفة القرار التكتيكي', href: '#/room' }, { label: 'تقرير الأثر الميداني' }])}
-    <div class="flex flex-wrap gap-2 mb-4"><span class="chip chip-bad">تراجع حرج في المؤشرات · CRITICAL COHESION DROP</span><span class="chip chip-mute">STAGE 02 // SIMULATION IMPACT REPORT</span></div>
+    <div class="flex flex-wrap gap-2 mb-4"><span class="chip chip-bad">مكسب جزئي وثمن خفي · TRADE-OFF DETECTED</span><span class="chip chip-mute">STAGE 02 // SIMULATION IMPACT REPORT</span></div>
     ${stageBar(2)}
     <div class="grid lg:grid-cols-12 gap-6 mt-6 items-start">
       <div class="lg:col-span-7 space-y-5">
@@ -298,8 +298,12 @@ function report() {
         <section class="card p-5 md:p-7 border-r-4 !border-r-crimson">
           <div class="flex justify-between flex-wrap gap-2"><span class="tag text-crimson">TACTICAL OUTCOME // SYSTEM FEEDBACK</span><span class="tag">REF: SIM-REC-${String(st.triedOptions.length).padStart(3, '0')}</span></div>
           <h1 class="text-3xl md:text-4xl my-3">${rp.title}</h1><p class="text-lg text-slate2">${rp.text}</p>
+          ${rp.gains ? `<div class="rounded-xl bg-emerald/5 border border-emerald/20 p-4 md:p-5 mt-5">
+            <h2 class="text-xl mb-3 flex items-center gap-2"><span class="text-emerald">${icon('check', 'w-5 h-5', 2.5)}</span>ما الذي حقّقه هذا القرار؟</h2>
+            <ul class="space-y-3">${rp.gains.map((g) => `<li><b class="font-cairo">${g.head}</b> <span class="text-slate2 text-sm">${g.text}</span></li>`).join('')}</ul>
+          </div>` : ''}
           <div class="rounded-xl bg-slate-50 p-4 md:p-5 mt-5">
-            <h2 class="text-xl mb-3 flex items-center gap-2"><span class="text-crimson">${icon('warn', 'w-5 h-5')}</span>لماذا فشل هذا القرار تكتيكياً وقيادياً؟</h2>
+            <h2 class="text-xl mb-3 flex items-center gap-2"><span class="text-crimson">${icon('warn', 'w-5 h-5')}</span>لماذا لا يكفي هذا القرار؟ الثمن الخفي</h2>
             <ol class="space-y-4">${rp.reasons.map((r, i) => `<li class="flex gap-3"><span class="chip chip-bad h-fit mt-1">0${i + 1}</span><div><b class="font-cairo">${r.head}</b><p class="text-slate2 text-sm">${r.text}</p></div></li>`).join('')}</ol>
           </div>
         </section>
@@ -314,13 +318,13 @@ function report() {
         <div class="card-navy brackets p-5">
           <div class="flex justify-between mono text-[10px] text-gold mb-1"><span>TELEMETRY // MADINAH DATUM</span><span class="text-slate-300">T+02 SEC</span></div>
           <h2 class="text-xl mb-2">رادار الانعكاس التكتيكي</h2>
-          ${gauge({ value: aft.cohesion, from: base.cohesion, label: 'SOCIAL COHESION', sub: `<span dir="ltr" class="font-mono text-crimson">▼ ${dCoh}%</span>`, id: 'rp' })}
+          ${gauge({ value: aft.cohesion, from: base.cohesion, label: 'SOCIAL COHESION', sub: `<span dir="ltr" class="font-mono ${dCoh < 0 ? 'text-crimson' : 'text-emerald'}">${dCoh < 0 ? '▼' : '▲'} ${dCoh > 0 ? '+' : ''}${dCoh}%</span>`, id: 'rp' })}
           <p class="text-center text-sm text-crimson bg-crimson/10 rounded-lg py-2 mt-2">${rp.notes.cohesion}</p>
           <div class="space-y-3 mt-4">
             ${['economy', 'security'].map((key) => indBar({ label: IND.find((i) => i.key === key).label, value: aft[key], from: base[key], dark: true, note: rp.notes[key], delta: aft[key] - base[key] })).join('')}
           </div>
           <div class="mt-4"><span class="mono text-[10px] text-gold">TELEMETRY DELTA LOG</span>
-            <ul class="mt-2 space-y-1.5">${rp.log.map((l) => `<li class="flex justify-between gap-2 rounded bg-white/5 px-3 py-2 mono text-[10px]"><span class="text-slate-300">▸ ${l.k}</span><span class="${l.tone === 'gold' ? 'text-gold' : 'text-crimson'}">${l.v}</span></li>`).join('')}</ul></div>
+            <ul class="mt-2 space-y-1.5">${rp.log.map((l) => `<li class="flex justify-between gap-2 rounded bg-white/5 px-3 py-2 mono text-[10px]"><span class="text-slate-300">▸ ${l.k}</span><span class="${l.tone === 'gold' ? 'text-gold' : l.tone === 'ok' ? 'text-emerald' : 'text-crimson'}">${l.v}</span></li>`).join('')}</ul></div>
         </div>
         <div class="card p-4 flex items-center justify-between"><div><b class="font-cairo">إحداثيات مسرح القرار</b><p class="mono text-[11px] text-slate2">AZIMUTH // ${COORDS}</p></div><span class="chip chip-gold">SECTOR A-1</span></div>
       </aside>
@@ -344,11 +348,11 @@ function wisdom() {
     ${stageBar(3)}
     <div class="grid lg:grid-cols-12 gap-6 mt-6 items-stretch">
       <section class="lg:col-span-5 card p-6 text-center bg-gradient-to-b from-white to-emerald/5">
-        <div class="mono text-[10px] text-slate2 mb-2 flex justify-between"><span>RADAR COHESION INDEX</span><span class="chip chip-ok">كامل الأثر</span></div>
-        <div class="glow rounded-full w-fit mx-auto">${gauge({ value: 100, from: worst.cohesion, label: 'التماسك والتضامن المدني', sub: '', dark: false, size: 'w-64 h-64', sweep: false, id: 'wg' })}</div>
-        <p class="chip chip-ok mt-3 mx-auto w-fit">▲ +${100 - worst.cohesion}% قفزة استراتيجية نوعية</p>
-        <p class="mono text-[10px] text-emerald mt-4">INTEGRATION STATUS // COMPLETE CONVERGENCE &amp; SACRED BOND</p>
-        <p class="text-sm text-slate2 mt-1">ذوبان تام للفوارق الطبقية، وتحقيق وحدة سياسية ومجتمعية لم تعهدها شبه الجزيرة العربية.</p>
+        <div class="mono text-[10px] text-slate2 mb-2 flex justify-between"><span>RADAR COHESION INDEX</span><span class="chip chip-ok">أعلى أثر</span></div>
+        <div class="glow rounded-full w-fit mx-auto">${gauge({ value: p.after.cohesion, from: worst.cohesion, label: 'التماسك والتضامن المدني', sub: '', dark: false, size: 'w-64 h-64', sweep: false, id: 'wg' })}</div>
+        <p class="chip chip-ok mt-3 mx-auto w-fit">▲ +${p.after.cohesion - worst.cohesion}% قفزة استراتيجية نوعية</p>
+        <p class="mono text-[10px] text-emerald mt-4">INTEGRATION STATUS // STRONG CONVERGENCE · ON TRACK</p>
+        <p class="text-sm text-slate2 mt-1">${p.outcome}</p>
       </section>
 
       <section class="lg:col-span-7 card brackets p-6 md:p-8">
@@ -357,7 +361,7 @@ function wisdom() {
         <p class="text-lg font-semibold mt-2">${p.subtitle}</p>
         <p class="text-slate2 mt-4">${highlight}</p>
         <div class="space-y-3 mt-5">
-          ${IND.filter((i) => i.key !== 'cohesion').map((i) => indBar({ label: i.label, value: 100, from: worst[i.key], note: p.notes[i.key] })).join('')}
+          ${IND.filter((i) => i.key !== 'cohesion').map((i) => indBar({ label: i.label, value: p.after[i.key], from: worst[i.key], note: p.notes[i.key] })).join('')}
         </div>
       </section>
     </div>
@@ -367,7 +371,7 @@ function wisdom() {
         <div class="flex-1"><b class="font-cairo">قرارك البشري المجرَّب (أسوأ نتيجة)</b><p class="text-xs text-slate2">${S.options[worstOpt].title}</p></div><span class="font-mono text-2xl font-bold text-crimson" dir="ltr">${worst.cohesion}.0%</span></div>
       <div class="text-center"><span class="chip chip-gold !text-sm">الفجوة القيادية ▲ +${gap}%</span></div>
       <div class="flex items-center gap-3 rounded-lg bg-emerald/5 border border-emerald/20 p-4"><span class="text-emerald">${icon('check', 'w-7 h-7', 2.5)}</span>
-        <div class="flex-1"><b class="font-cairo">الحل النبوي المعجز (المؤاخاة)</b><p class="text-xs text-slate2">تآخي عضوي وتكافل سكني ومعيشي متوازن</p></div><span class="font-mono text-2xl font-bold text-emerald" dir="ltr">100%</span></div>
+        <div class="flex-1"><b class="font-cairo">الحل النبوي المعجز (المؤاخاة)</b><p class="text-xs text-slate2">تآخي عضوي وتكافل سكني ومعيشي متوازن</p></div><span class="font-mono text-2xl font-bold text-emerald" dir="ltr">${p.after.cohesion}%</span></div>
     </section>
 
     <section class="card brackets mt-6 p-5 md:p-8">
@@ -378,6 +382,13 @@ function wisdom() {
           <h3 class="text-lg mb-2">${x.title}</h3><p class="text-sm text-slate2 flex-1">${x.text}</p><p class="lozenge text-sm font-bold text-gold-dark mt-3">الأثر: ${x.impact}</p></article>`).join('')}
       </div>
     </section>
+
+    ${p.remaining ? `<section class="card mt-6 p-5 md:p-8 border-r-4 !border-r-gold">
+      <span class="tag text-gold-dark">REALISM CHECK // REMAINING CHALLENGES</span>
+      <h2 class="text-2xl md:text-3xl mt-1 mb-2">${p.remaining.title}</h2>
+      <p class="text-slate2 mb-5">${p.remaining.intro}</p>
+      <ol class="grid md:grid-cols-3 gap-4">${p.remaining.items.map((x, i) => `<li class="rounded-xl bg-slate-50 border border-slate-200 p-4"><span class="chip chip-gold mb-2">0${i + 1}</span><h3 class="text-lg mb-1">${x.head}</h3><p class="text-sm text-slate2">${x.text}</p></li>`).join('')}</ol>
+    </section>` : ''}
 
     <section class="card mt-6 p-4 text-sm space-y-2">
       <p class="flex items-start gap-2">${icon('book', 'w-4 h-4 mt-1 text-gold-dark shrink-0')}<span><b>المراجع المعتمدة للتحليل:</b> ${p.references}</span></p>
@@ -405,13 +416,13 @@ function card() {
     <div class="max-w-2xl mx-auto">
       <h1 class="sr-only">بطاقة الأثر اليومي والتعهد</h1>
       ${crumbs([{ label: 'المحطات الاستراتيجية', href: '#/stations' }, { label: `المحطة ${S.number}: ${S.title}` }, { label: 'بطاقة الأثر والتعهد' }])}
-      <div class="flex flex-wrap gap-2 mb-4"><span class="chip chip-gold">STAGE 04 // DAILY IMPACT &amp; CIVIC PLEDGE</span><span class="chip chip-ok">MISSION ACCOMPLISHED // VERIFIED 100%</span></div>
+      <div class="flex flex-wrap gap-2 mb-4"><span class="chip chip-gold">STAGE 04 // DAILY IMPACT &amp; CIVIC PLEDGE</span><span class="chip chip-ok">MISSION ACCOMPLISHED</span></div>
       ${stageBar(4)}
       <div class="card mt-5 p-4 flex flex-wrap items-center justify-between gap-3 bg-slate-50 text-sm">
         <span class="chip chip-mute">ARCHIVE 01-A</span>
         <span class="flex items-center gap-1.5">${icon('timer', 'w-4 h-4 text-gold-dark')}مدة الرحلة: <b class="font-mono" dir="ltr">${dur} MIN</b></span>
         <span class="flex items-center gap-1.5">${icon('sliders', 'w-4 h-4 text-gold-dark')}القرارات المجرَّبة: <b>${st.triedOptions.length}</b></span>
-        <span class="flex items-center gap-1.5">${icon('check', 'w-4 h-4 text-emerald', 2.5)}التماسك النهائي: <b class="font-mono text-emerald">100%</b></span>
+        <span class="flex items-center gap-1.5">${icon('check', 'w-4 h-4 text-emerald', 2.5)}التماسك النهائي: <b class="font-mono text-emerald" dir="ltr">${S.prophetic.after.cohesion}%</b></span>
       </div>
 
       <article id="impact-card" class="relative mt-6 rounded-2xl overflow-hidden border border-gold/50 shadow-xl pop">
