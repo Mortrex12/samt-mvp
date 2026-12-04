@@ -13,6 +13,7 @@ import { registerSW } from 'virtual:pwa-register';
 import { header, footer } from './components.js';
 import { routes, onAction, syncLang } from './views.js';
 import { applyDocLang, t } from './i18n.js';
+import { startCounter } from './counter.js';
 
 registerSW({ immediate: true });
 
@@ -49,3 +50,4 @@ document.addEventListener('click', (e) => {
 });
 window.addEventListener('hashchange', render);
 render();
+startCounter();

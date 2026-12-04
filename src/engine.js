@@ -1,6 +1,7 @@
 import data from './data/station-01.json';
 import enText from './data/station-01.en.json';
 import { getLang } from './i18n.js';
+import { increment } from './counter.js';
 
 // النصوص الإنجليزية تُدمج فوق العربية؛ الأرقام تبقى من ملف واحد فقط
 function merge(a, b) {
@@ -17,14 +18,12 @@ const dataEn = merge(data, enText);
 export const localStation = () => (getLang() === 'en' ? dataEn : data);
 
 const KEY = 'samt.mvp.v1';
-const PLEDGE_KEY = 'samt.mvp.pledges';
-const BASE_PLEDGES = 12480; // رقم ابتدائي + زيادة محلية على هذا الجهاز
 
 export const station = data;
 export const OPTION_KEYS = Object.keys(data.options);
 export const IND = data.indicators.map((i) => i.key);
 
-const fresh = () => ({ startedAt: null, finishedAt: null, triedOptions: [], currentOption: null, revealed: false, pledged: false });
+const fresh = () => ({ startedAt: null, finishedAt: null, triedOptions: [], currentOption: null, revealed: false, pledged: false, countedTried: false });
 
 function safeGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
 function safeSet(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } }
@@ -47,6 +46,8 @@ export function simulate(key) {
   startJourney();
   state.currentOption = key;
   if (!state.triedOptions.includes(key)) state.triedOptions.push(key);
+  // «جرّبوا المنصة»: مرة واحدة لكل رحلة (إعادة التجربة في وضع الكشك = زائر جديد)
+  if (!state.countedTried) { state.countedTried = true; increment('tried'); }
   save();
 }
 export function reveal() { state.revealed = true; save(); }
@@ -54,13 +55,11 @@ export function finish() { if (!state.finishedAt) { state.finishedAt = Date.now(
 export function pledge() {
   if (state.pledged) return;
   state.pledged = true;
-  safeSet(PLEDGE_KEY, String(getLocalPledges() + 1));
+  increment('pledged');
   save();
 }
-export function getLocalPledges() { return parseInt(safeGet(PLEDGE_KEY) || '0', 10) || 0; }
-export const pledgeTotal = () => BASE_PLEDGES + getLocalPledges();
 
-// إعادة التجربة (وضع الكشك): تمسح الرحلة وتُبقي عداد التعهدات المحلي
+// إعادة التجربة (وضع الكشك): تمسح الرحلة؛ الزائر التالي يُحسب من جديد في العداد المشترك
 export function resetJourney() { state = fresh(); save(); }
 
 // ===== حسابات مشتقة (لا أرقام مكتوبة يدوياً) =====

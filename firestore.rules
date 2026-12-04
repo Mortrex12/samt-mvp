@@ -1,0 +1,33 @@
+rules_version = '2';
+
+// قواعد عدّاد سَمْت: القراءة للجميع، والكتابة فقط زيادة حقل واحد بمقدار 1.
+// انسخها في: Firebase Console ← Firestore Database ← Rules ← Publish
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /stats/global {
+      allow read: if true;
+
+      // أول زيادة على الإطلاق تنشئ المستند
+      allow create: if request.resource.data.keys().hasOnly(['tried', 'pledged'])
+        && request.resource.data.get('tried', 0) + request.resource.data.get('pledged', 0) == 1;
+
+      // كل طلب بعد ذلك: حقل واحد يزيد 1 والآخر لا يتغير
+      allow update: if request.resource.data.keys().hasOnly(['tried', 'pledged'])
+        && (
+          (request.resource.data.get('tried', 0) == resource.data.get('tried', 0) + 1
+            && request.resource.data.get('pledged', 0) == resource.data.get('pledged', 0))
+          ||
+          (request.resource.data.get('pledged', 0) == resource.data.get('pledged', 0) + 1
+            && request.resource.data.get('tried', 0) == resource.data.get('tried', 0))
+        );
+
+      allow delete: if false;
+    }
+
+    // أي شيء آخر مقفل
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

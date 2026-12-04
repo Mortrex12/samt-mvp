@@ -5,6 +5,7 @@ import { mapSvg, terrainSvg } from './art.js';
 import { stageBar, crumbs, gauge, indBar, animateMeters, toast, fwd } from './components.js';
 import { t, letter, getLang, setLang } from './i18n.js';
 import * as E from './engine.js';
+import { fmtCount, counterEnabled } from './counter.js';
 
 // المحتوى بحسب اللغة الحالية (يُحدَّث قبل كل عرض)
 let S = E.localStation();
@@ -56,9 +57,16 @@ function home() {
 
     <section class="py-6">
       <div class="card p-5 flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
-        <div class="flex items-center gap-3">
-          <span class="text-3xl font-bold text-navy" data-pledge-total dir="ltr">${E.pledgeTotal().toLocaleString('en-US')}</span>
-          <span class="text-sm text-slate2">${t('pledgesHome')}</span>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+          ${liveDot()}
+          <div class="flex items-center gap-3">
+            <span class="text-3xl font-bold text-navy" data-count="tried" dir="ltr">${fmtCount('tried')}</span>
+            <span class="text-sm text-slate2">${t('triedHome')}</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-3xl font-bold text-emerald" data-count="pledged" dir="ltr">${fmtCount('pledged')}</span>
+            <span class="text-sm text-slate2">${t('pledgesHome')}</span>
+          </div>
         </div>
         <p class="text-sm text-slate2 md:max-w-md">${t('noDepiction')}</p>
       </div>
@@ -367,7 +375,12 @@ function card() {
 
       <div class="mt-5" id="pledge-row">${pledgeRow(pledged)}</div>
 
-      <p class="text-center text-sm text-slate2 mt-3"><b class="text-navy text-lg" data-pledge-total dir="ltr">${E.pledgeTotal().toLocaleString('en-US')}</b> ${t('pledgesCard')}</p>
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-slate2">
+        ${liveDot()}
+        <span><b class="text-navy text-lg" data-count="tried" dir="ltr">${fmtCount('tried')}</b> ${t('triedCard')}</span>
+        <span class="text-mute">·</span>
+        <span><b class="text-emerald text-lg" data-count="pledged" dir="ltr">${fmtCount('pledged')}</b> ${t('pledgesCard')}</span>
+      </div>
 
       <div class="grid grid-cols-3 gap-3 mt-5">
         <button class="btn-ghost !px-3" data-action="share">${icon('share', 'w-5 h-5')} ${t('share')}</button>
@@ -383,6 +396,12 @@ function card() {
     },
     title: t('tCard'),
   };
+}
+
+// شارة «مباشر» تظهر فقط عندما يكون العداد المشترك مفعّلاً
+function liveDot() {
+  if (!counterEnabled) return '';
+  return `<span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald"><span class="relative flex w-2 h-2"><span class="absolute inline-flex w-full h-full rounded-full bg-emerald opacity-60 animate-ping"></span><span class="relative inline-flex w-2 h-2 rounded-full bg-emerald"></span></span>${t('live')}</span>`;
 }
 
 function pledgeRow(pledged) {
@@ -403,7 +422,6 @@ export function onAction(action, el) {
     case 'pledge': {
       E.pledge();
       document.querySelector('#pledge-row').innerHTML = pledgeRow(true);
-      document.querySelectorAll('[data-pledge-total]').forEach((n) => { n.textContent = E.pledgeTotal().toLocaleString('en-US'); });
       const s = document.querySelector('[data-pledge-status]');
       if (s) { s.textContent = t('pledgedStatus'); s.className = 'text-sm font-bold text-emerald'; }
       break;
