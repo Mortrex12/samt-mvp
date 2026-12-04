@@ -17,7 +17,7 @@ export default {
       fontFamily: {
         cairo: ['Cairo', 'sans-serif'],
         tajawal: ['Tajawal', 'sans-serif'],
-        mono: ['"Space Mono"', 'Cairo', 'ui-monospace', 'monospace'],
+        mono: ['Cairo', 'ui-monospace', 'monospace'],
       },
     },
   },

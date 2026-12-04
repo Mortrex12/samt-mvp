@@ -1,4 +1,20 @@
 import data from './data/station-01.json';
+import enText from './data/station-01.en.json';
+import { getLang } from './i18n.js';
+
+// النصوص الإنجليزية تُدمج فوق العربية؛ الأرقام تبقى من ملف واحد فقط
+function merge(a, b) {
+  if (b === undefined) return a;
+  if (Array.isArray(a)) return a.map((x, i) => merge(x, b[i]));
+  if (a && typeof a === 'object') {
+    const o = { ...a };
+    Object.keys(b).forEach((k) => { o[k] = merge(a[k], b[k]); });
+    return o;
+  }
+  return b;
+}
+const dataEn = merge(data, enText);
+export const localStation = () => (getLang() === 'en' ? dataEn : data);
 
 const KEY = 'samt.mvp.v1';
 const PLEDGE_KEY = 'samt.mvp.pledges';

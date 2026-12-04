@@ -1,0 +1,166 @@
+{
+  "title": "Building the Madinah Society",
+  "summary": "The Muhajirun arrive in Yathrib with no shelter and no wealth, tribal rivalries threaten integration, and a covenant of brotherhood lays the foundations of a stable society.",
+  "complexity": "High",
+  "tool": "Brotherhood and unity",
+
+  "indicators": [
+    { "label": "Social cohesion", "short": "Cohesion" },
+    { "label": "Economic stability", "short": "Economy" },
+    { "label": "Security and readiness", "short": "Security" }
+  ],
+
+  "baseline": {
+    "notes": {
+      "cohesion": "Fragmentation and tribal suspicion",
+      "economy": "Severe shortage under the pressure of newcomers",
+      "security": "A cautious truce while watching Quraysh"
+    }
+  },
+
+  "briefing": {
+    "headline": "The initial situation",
+    "text": "The Muhajirun reached Madinah after leaving their homes and wealth in Makkah. Madinah is an agricultural society with limited resources, and its tribes have a long history of conflict and civil war.",
+    "crises": [
+      { "title": "Hundreds of emigrants without shelter", "text": "They lost their wealth and belongings entirely" },
+      { "title": "Limited farm resources", "text": "An economy of palm groves and seasonal irrigation with scarce cash" },
+      { "title": "A multi-tribal society", "text": "The legacy of the Battle of Bu'ath and inherited blood feuds" }
+    ],
+    "terrain": [
+      { "text": "Relatively exposed from the north (the Makkah–Sham road)" },
+      { "text": "Natural protection from the east and west (volcanic lava fields)" }
+    ],
+    "scanNote": "Madinah: the farming oasis of Yathrib, the western and eastern lava fields, and Mount Uhud guarding the northern horizon.",
+    "conundrum": "How do you build a cohesive, productive society under such harsh limits?",
+    "conundrumNote": "The Prophetic path: brotherhood, the covenant, and establishing the urban core.",
+    "sources": "Ar-Raheeq Al-Makhtum, Seerah of Ibn Hisham, Musnad of Imam Ahmad."
+  },
+
+  "room": {
+    "dossier": "Hundreds of emigrants arrive with no shelter or wealth",
+    "text": "The vulnerable Muhajirun reached Yathrib stripped of their wealth and belongings. The city faces a sudden population surge and an acute shortage of money, housing and food, amid a fragile social fabric and a long, bloody history of mistrust between Aws and Khazraj and the tribal and Jewish alliances.",
+    "facts": [
+      { "text": "Large numbers of newcomers" },
+      { "text": "A housing shortage" },
+      { "text": "Possible tribal tension" }
+    ]
+  },
+
+  "options": {
+    "A": {
+      "title": "A separate quarter for the emigrants with central rations until they settle",
+      "text": "A dedicated quarter is built on the edge of the city and organized rations are distributed from surplus dates, so the homes of Yathrib are not burdened and their privacy is kept.",
+      "preview": "Its supporters argue: fast, organized shelter and less friction between two communities that do not yet know each other.",
+      "report": {
+        "tag": "Quick stability, slow division",
+        "title": "Result: quick stability… and slow division",
+        "text": "The separate quarter solved the shelter crisis within days and calmed daily friction. But it drew a line on the ground between “the locals” and “the newcomers”, and what is drawn on the ground is hard to erase from hearts.",
+        "gains": [
+          { "head": "Fast, organized shelter:", "text": "Every emigrant found a roof and food without waiting, and central distribution prevented chaos." },
+          { "head": "Less daily friction:", "text": "The separate quarter avoided sensitivities between families who had not yet met, so things calmed down for a while." }
+        ],
+        "reasons": [
+          { "head": "It treats the place, not belonging:", "text": "The emigrant remains a permanent guest rather than a partner, and no familiarity or trust grows between the two groups." },
+          { "head": "It creates two neighbouring societies:", "text": "Separate housing feeds stereotypes and hands troublemakers a ready line to split the community." }
+        ],
+        "notes": {
+          "cohesion": "A dividing line between “us” and “them”",
+          "economy": "Organized rations, but consumption without production",
+          "security": "Temporary calm due to little contact"
+        }
+      }
+    },
+    "B": {
+      "title": "A central relief fund financed by a mandatory levy on the city's wealthy",
+      "text": "A fixed share of the crops and wealth of large landowners is collected, and the emigrants receive fair periodic aid covering their basic needs.",
+      "preview": "Its supporters argue: immediate, guaranteed money, with the burden shared by a clear rule among those able.",
+      "report": {
+        "tag": "Instant cash, silent resentment",
+        "title": "Result: instant cash… and silent resentment",
+        "text": "Money quickly reached those in need and living conditions improved. But what is taken by force is given without goodwill: the giver felt wronged and the receiver embarrassed, and the relationship became taxation, not brotherhood.",
+        "gains": [
+          { "head": "Need covered quickly:", "text": "Periodic aid stopped hardship at once and gave the emigrants the ability to live and buy." },
+          { "head": "A clear rule for the burden:", "text": "The able pay a fixed share, so the whole load does not fall on the generous alone." }
+        ],
+        "reasons": [
+          { "head": "It treats the symptom, not the cause:", "text": "Compulsory money does not create belonging; the relationship stays one of payer and beneficiary." },
+          { "head": "It extinguishes voluntary giving:", "text": "When giving becomes an obligation, generosity fades and some start hiding their wealth, so the fund dries up over time." }
+        ],
+        "notes": {
+          "cohesion": "The giver feels wronged, the receiver embarrassed",
+          "economy": "Instant cash threatened by hidden wealth",
+          "security": "Silent tension on the home front"
+        }
+      }
+    },
+    "C": {
+      "title": "Employing the emigrants as daily-wage workers in the Ansar's farms and markets",
+      "text": "Each emigrant works in the palm groves and markets of the city for a known wage, earning his living by his own hand while farm owners gain labour.",
+      "preview": "Its supporters argue: it preserves the dignity of work instead of aid and benefits both sides economically.",
+      "report": {
+        "tag": "Real production, an emerging class divide",
+        "title": "Result: real production… and an emerging class divide",
+        "text": "The closest option to being right: productive work instead of aid. But the relationship between worker and employer is one of higher and lower; a class of emigrant labourers and a class of Ansar owners emerged, and daily wages do not survive a slow season.",
+        "gains": [
+          { "head": "Productive work that preserves dignity:", "text": "The emigrant eats from the work of his hands and the farmer gains labour, so production grows instead of stores being consumed." },
+          { "head": "Mutual benefit:", "text": "Both sides gain, so no one feels they give without return." }
+        ],
+        "reasons": [
+          { "head": "It builds a pyramid, not a fabric:", "text": "The owner–worker relationship keeps the emigrant in a lower rank, never a partner in ownership or harvest." },
+          { "head": "Fragile in changing seasons:", "text": "In a slow season the worker is let go first, and hardship returns along with resentment." }
+        ],
+        "notes": {
+          "cohesion": "Economic cooperation without a bond of belonging",
+          "economy": "Improving production with seasonal fragility",
+          "security": "Relative stability with an emerging class divide"
+        }
+      }
+    }
+  },
+
+  "prophetic": {
+    "title": "Brotherhood between the Muhajirun and the Ansar",
+    "subtitle": "Prophetic social design: weaving a united society from scratch",
+    "text": "When the migration crisis peaked in Yathrib, with defenceless emigrants arriving, scarce resources and the risk of a class rift, the Prophetic decision did not settle for solving shelter, money or work separately. It established a living bond of brotherhood: pairing every emigrant with a brother from the Ansar who willingly shared his home, work and harvest, treating shelter, livelihood and belonging with a single decision.",
+    "highlight": "a living bond of brotherhood",
+    "outcome": "Society moved from fragmentation to a cohesive fabric, while some challenges remained and were addressed by later Prophetic decisions.",
+    "notes": {
+      "cohesion": "A bond of brotherhood beyond tribal loyalty and origin",
+      "economy": "Mutual support and shared production, with hardship lasting years",
+      "security": "A united home front, while the threat of Quraysh and the hypocrites remained"
+    },
+    "pillars": [
+      {
+        "title": "A bond of brotherhood, not dependence: preserving dignity",
+        "text": "Brotherhood was not a favour or charity that deepens a sense of inferiority, but a bond making both sides partners in dignity and responsibility, turning the emigrant from an aid-seeker into an active partner.",
+        "impact": "Dignity preserved and motivation to produce"
+      },
+      {
+        "title": "Partnership in work and harvest, not wages or division",
+        "text": "The Ansar offered to divide their palms with their brothers, but the Prophet ﷺ did not approve the division; they agreed that the emigrants would do the work and share in the harvest. No forced levy, no isolated quarter, no daily wage that creates a labour class.",
+        "impact": "Voluntary solidarity that turns burden into production"
+      },
+      {
+        "title": "Turning tribal diversity into one fabric",
+        "text": "The new bond of faith dissolved old tribal disputes and redefined belonging: brotherhood in faith became stronger than kinship loyalty, founding a civil society sheltered by bonds of solidarity.",
+        "impact": "Weaker tribalism and a compassionate society"
+      }
+    ],
+    "remaining": {
+      "title": "Why didn't the indicator reach 100%?",
+      "intro": "A wise decision does not end a crisis at the push of a button; it puts society on the right path to overcome it. These challenges remained after the brotherhood:",
+      "items": [
+        { "head": "Hardship did not end at once", "text": "Brotherhood spread the burden but did not end poverty; the people of the Suffah remained in the mosque, and the Sunnah records the hunger the emigrants endured in the early years." },
+        { "head": "External and internal threats remained", "text": "Quraysh kept watching and hypocrisy appeared in Madinah, so society needed the Charter of Madinah to organise relations with its other residents, and then military preparation." },
+        { "head": "A phased solution, wisely gradual", "text": "At first the paired brothers inherited from each other; this was later abrogated by the verse “And those of blood relationship are more entitled to one another” once society was settled. A wise decision fits its stage and is not frozen." }
+      ]
+    },
+    "references": "Sahih al-Bukhari (Book of the Merits of the Ansar, chapter on the Prophet ﷺ establishing brotherhood between the Muhajirun and the Ansar; and the Book of Sharecropping), Surat al-Anfal: 75, Seerah of Ibn Hisham, Ar-Raheeq Al-Makhtum."
+  },
+
+  "impactCard": {
+    "value": "Selflessness and easing others' burdens",
+    "challenge": "Get to know a new colleague or someone outside your usual circle, and offer them real help today without being asked.",
+    "origin": "The Prophetic brotherhood, Madinah, 1 AH. The strategic decision to establish brotherhood between the Muhajirun and the Ansar to break economic and social isolation and build an organic solidarity stronger than tribal ties."
+  }
+}
